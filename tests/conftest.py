@@ -1,0 +1,20 @@
+import os
+import sys
+
+import pytest
+
+# Make the project root importable so `import app` works from tests/
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from app import app as flask_app
+
+
+@pytest.fixture
+def app():
+    flask_app.config.update(TESTING=True)
+    return flask_app
+
+
+@pytest.fixture
+def client(app):
+    return app.test_client()
