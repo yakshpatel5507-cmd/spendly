@@ -24,7 +24,7 @@
         </p>
         <div class="landing-actions">
             <a href="{{ url_for('register') }}" class="landing-btn">Create free account</a>
-            <a href="#features" class="landing-btn">See how it works</a>
+            <a href="#features" class="landing-btn" id="how-it-works-btn">See how it works</a>
         </div>
 
         <div class="landing-preview">
@@ -100,4 +100,57 @@
     </div>
 </section>
 
+<div class="video-modal" id="video-modal" data-video-src="https://www.youtube.com/embed/jNQXAC9IVRw" hidden>
+    <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-label="How Spendly works">
+        <button type="button" class="video-modal-close" aria-label="Close video">&times;</button>
+        <div class="video-modal-frame">
+            <iframe title="How Spendly works"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        const trigger = document.getElementById("how-it-works-btn");
+        const modal = document.getElementById("video-modal");
+        const frame = modal.querySelector("iframe");
+        const closeBtn = modal.querySelector(".video-modal-close");
+
+        function openModal(event) {
+            event.preventDefault();
+            const url = new URL(modal.dataset.videoSrc);
+            url.searchParams.set("autoplay", "1");
+            frame.src = url.toString();
+            modal.hidden = false;
+            document.body.style.overflow = "hidden";
+            closeBtn.focus();
+        }
+
+        function closeModal() {
+            if (modal.hidden) return;
+            modal.hidden = true;
+            // Unloading the iframe is what actually stops the video.
+            frame.src = "about:blank";
+            document.body.style.overflow = "";
+            trigger.focus();
+        }
+
+        trigger.addEventListener("click", openModal);
+        closeBtn.addEventListener("click", closeModal);
+
+        // Clicks on the dark overlay (outside the dialog) close the modal.
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) closeModal();
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closeModal();
+        });
+    })();
+</script>
 {% endblock %}
