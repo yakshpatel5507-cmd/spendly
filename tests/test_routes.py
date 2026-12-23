@@ -11,7 +11,6 @@ def test_public_pages_render(client, path):
 @pytest.mark.parametrize(
     "path",
     [
-        "/logout",
         "/profile",
         "/expenses/add",
         "/expenses/1/edit",
